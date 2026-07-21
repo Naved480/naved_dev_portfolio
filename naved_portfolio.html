@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naved Ahmad – Blockchain Developer Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #030712;
+    --card: #0d1117;
+    --border: #1e3a5f;
+    --blue: #2563eb;
+    --cyan: #06b6d4;
+    --glow: #3b82f6;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --accent: #0ea5e9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* === ANIMATED BG === */
+  .grid-bg {
+    position: fixed; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(37,99,235,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,99,235,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPulse 8s ease-in-out infinite;
+  }
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+
+  .orb {
+    position: fixed; border-radius: 50%; filter: blur(80px); z-index: 0; pointer-events: none;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(37,99,235,0.15); top: -100px; left: -100px; animation: float1 12s ease-in-out infinite; }
+  .orb2 { width: 400px; height: 400px; background: rgba(6,182,212,0.1); bottom: -100px; right: -100px; animation: float2 15s ease-in-out infinite; }
+  .orb3 { width: 300px; height: 300px; background: rgba(14,165,233,0.08); top: 50%; left: 50%; animation: float3 10s ease-in-out infinite; }
+  @keyframes float1 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(60px,40px)} }
+  @keyframes float2 { 0%,100%{transform:translate(0,0)} 50%{transform:translate(-50px,-30px)} }
+  @keyframes float3 { 0%,100%{transform:translate(-50%,-50%)} 50%{transform:translate(-50%,-45%)} }
+
+  /* === SLIDES === */
+  .slide {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 40px;
+    position: relative; z-index: 1;
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .slide.visible { opacity: 1; transform: translateY(0); }
+
+  /* === SLIDE 1: HERO === */
+  .hero-content {
+    text-align: center; max-width: 900px;
+  }
+  .badge {
+    display: inline-block;
+    padding: 6px 20px;
+    border: 1px solid var(--cyan);
+    border-radius: 100px;
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--cyan);
+    margin-bottom: 32px;
+    animation: badgePulse 2s ease-in-out infinite;
+  }
+  @keyframes badgePulse {
+    0%,100%{ box-shadow: 0 0 0 0 rgba(6,182,212,0.3); }
+    50%{ box-shadow: 0 0 20px 4px rgba(6,182,212,0.2); }
+  }
+  .hero-name {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 1;
+    background: linear-gradient(135deg, #fff 0%, var(--cyan) 50%, var(--blue) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+    animation: nameShimmer 4s linear infinite;
+    background-size: 200% auto;
+  }
+  @keyframes nameShimmer {
+    0%{background-position:0%} 100%{background-position:200%}
+  }
+  .hero-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--accent);
+    letter-spacing: 4px;
+    margin-bottom: 24px;
+    font-weight: 400;
+  }
+  .hero-desc {
+    font-size: 1.1rem; color: var(--muted); max-width: 600px; margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+  .stats-row {
+    display: flex; gap: 40px; justify-content: center; flex-wrap: wrap;
+  }
+  .stat {
+    text-align: center;
+    padding: 20px 30px;
+    border: 1px solid rgba(37,99,235,0.3);
+    border-radius: 12px;
+    background: rgba(37,99,235,0.05);
+    backdrop-filter: blur(10px);
+    position: relative; overflow: hidden;
+  }
+  .stat::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, transparent 40%, rgba(37,99,235,0.1));
+  }
+  .stat-num {
+    font-family: 'Orbitron', monospace;
+    font-size: 2.5rem; font-weight: 900;
+    color: var(--cyan);
+    display: block;
+  }
+  .stat-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+
+  /* === SECTION TITLE === */
+  .section-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .section-title span { color: var(--cyan); }
+  .section-sub {
+    text-align: center; color: var(--muted); margin: 12px auto 60px; font-size: 1rem;
+    letter-spacing: 1px; max-width: 850px;
+  }
+  .review-stars { margin-bottom: 24px; }
+  .contact-info {
+    margin-bottom: 32px;
+  }
+  .contact-info p {
+    margin: 0;
+    font-size: 1rem;
+    letter-spacing: 0.5px;
+    line-height: 1.5;
+  }
+  .contact-link {
+    color: var(--text);
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .contact-link:hover,
+  .contact-link:focus {
+    color: var(--cyan);
+    outline: none;
+    text-decoration: underline;
+  }
+  .cta-note {
+    color: var(--cyan);
+    font-family: 'Orbitron', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    opacity: 0.7;
+    margin-top: 32px;
+  }
+  .title-line {
+    width: 80px; height: 3px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    margin: 12px auto 0;
+    border-radius: 100px;
+  }
+
+  /* === SKILLS GRID === */
+  .skills-wrap { max-width: 1100px; width: 100%; }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid rgba(37,99,235,0.2);
+    border-radius: 16px; padding: 28px;
+    transition: all 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+  .skill-card::after {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .skill-card:hover { border-color: rgba(6,182,212,0.5); transform: translateY(-4px); box-shadow: 0 20px 60px rgba(6,182,212,0.1); }
+  .skill-card:hover::after { transform: scaleX(1); }
+  .skill-icon { font-size: 2rem; margin-bottom: 14px; }
+  .skill-name {
+    font-family: 'Orbitron', monospace; font-size: 0.9rem; letter-spacing: 2px;
+    color: var(--accent); margin-bottom: 14px; text-transform: uppercase;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    padding: 4px 10px; border-radius: 6px; font-size: 0.72rem;
+    background: rgba(37,99,235,0.15); border: 1px solid rgba(37,99,235,0.3);
+    color: var(--text);
+  }
+
+  /* === PROJECTS === */
+  .projects-wrap { max-width: 1100px; width: 100%; }
+  .projects-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid rgba(37,99,235,0.2);
+    border-radius: 20px; overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 30px 80px rgba(6,182,212,0.12); border-color: rgba(6,182,212,0.4); }
+  .project-img {
+    width: 100%; height: 180px; object-fit: cover; display: block;
+    filter: brightness(0.85) saturate(1.1);
+    transition: filter 0.3s;
+  }
+  .project-card:hover .project-img { filter: brightness(1) saturate(1.3); }
+  .project-body { padding: 22px; }
+  .project-type {
+    font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 8px;
+  }
+  .project-name {
+    font-family: 'Orbitron', monospace; font-size: 1rem; margin-bottom: 10px; color: #fff;
+  }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+  .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tech-chip {
+    padding: 3px 10px; border-radius: 100px; font-size: 0.7rem;
+    background: rgba(6,182,212,0.1); border: 1px solid rgba(6,182,212,0.3);
+    color: var(--cyan);
+  }
+
+  /* === EXPERIENCE TIMELINE === */
+  .exp-wrap { max-width: 800px; width: 100%; }
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 2px;
+    background: linear-gradient(180deg, var(--blue), var(--cyan), transparent);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 48px;
+    animation: fadeSlide 0.6s ease both;
+  }
+  .timeline-dot {
+    position: absolute; left: -47px; top: 4px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 16px var(--cyan);
+    border: 2px solid var(--bg);
+  }
+  .timeline-date {
+    font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--cyan); margin-bottom: 6px;
+  }
+  .timeline-role {
+    font-family: 'Orbitron', monospace; font-size: 1.1rem; color: #fff; margin-bottom: 4px;
+  }
+  .timeline-company { color: var(--accent); font-size: 0.9rem; margin-bottom: 12px; }
+  .timeline-points { list-style: none; }
+  .timeline-points li {
+    color: var(--muted); font-size: 0.85rem; padding: 4px 0 4px 18px; position: relative; line-height: 1.5;
+  }
+  .timeline-points li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--cyan); font-size: 0.8rem;
+  }
+
+  /* === REVIEW === */
+  .review-wrap { max-width: 700px; width: 100%; text-align: center; }
+  .review-stars { font-size: 2rem; color: #f59e0b; margin-bottom: 24px; letter-spacing: 4px; }
+  .review-quote {
+    font-size: 1.2rem; line-height: 1.8; color: var(--text); font-style: italic;
+    position: relative; padding: 0 40px;
+    margin-bottom: 32px;
+  }
+  .review-quote::before, .review-quote::after {
+    content: '"';
+    font-family: 'Orbitron', monospace;
+    font-size: 5rem; color: rgba(6,182,212,0.2);
+    position: absolute; line-height: 1;
+  }
+  .review-quote::before { top: -10px; left: 0; }
+  .review-quote::after { bottom: -40px; right: 0; content: '"'; }
+  .review-author {
+    font-family: 'Orbitron', monospace; font-size: 0.8rem; letter-spacing: 3px; color: var(--cyan);
+    text-transform: uppercase;
+  }
+  .review-badges {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px;
+  }
+  .review-badge {
+    padding: 6px 16px; border-radius: 8px; font-size: 0.75rem;
+    background: rgba(37,99,235,0.1); border: 1px solid rgba(37,99,235,0.3);
+    color: var(--text);
+  }
+
+  /* === CTA === */
+  .cta-content { text-align: center; max-width: 700px; }
+  .cta-title {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900;
+    margin-bottom: 20px;
+  }
+  .cta-title span { color: var(--cyan); }
+  .cta-sub { color: var(--muted); font-size: 1rem; margin-bottom: 40px; line-height: 1.7; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 14px 36px; border-radius: 10px; font-size: 0.95rem;
+    font-family: 'Orbitron', monospace; letter-spacing: 2px; font-weight: 700;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: #fff; border: none; cursor: pointer;
+    box-shadow: 0 8px 32px rgba(37,99,235,0.4);
+    transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 14px 48px rgba(6,182,212,0.5); }
+  .btn-secondary {
+    padding: 14px 36px; border-radius: 10px; font-size: 0.95rem;
+    font-family: 'Orbitron', monospace; letter-spacing: 2px;
+    background: transparent; color: var(--cyan);
+    border: 1px solid var(--cyan); cursor: pointer; transition: all 0.3s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-secondary:hover { background: rgba(6,182,212,0.1); transform: translateY(-3px); }
+
+  /* === SCROLL INDICATOR === */
+  .scroll-hint {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+    z-index: 100; display: flex; flex-direction: column; align-items: center; gap: 8px;
+    animation: scrollFade 3s ease-in-out infinite;
+    opacity: 0.6;
+  }
+  @keyframes scrollFade { 0%,100%{opacity:0.3; transform:translateX(-50%) translateY(0)} 50%{opacity:0.8; transform:translateX(-50%) translateY(8px)} }
+  .scroll-hint span { font-size: 0.65rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+  .scroll-arrow { width: 20px; height: 20px; border-right: 2px solid var(--cyan); border-bottom: 2px solid var(--cyan); transform: rotate(45deg); }
+
+  /* === NAV DOTS === */
+  .nav-dots {
+    position: fixed; right: 24px; top: 50%; transform: translateY(-50%);
+    display: flex; flex-direction: column; gap: 12px; z-index: 100;
+  }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--muted); cursor: pointer; transition: all 0.3s;
+    border: 1px solid transparent;
+  }
+  .dot.active { background: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+
+  @keyframes fadeSlide { from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:none} }
+
+  /* === slide dividers === */
+  .slide + .slide { border-top: 1px solid rgba(37,99,235,0.1); }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+
+<!-- Nav Dots -->
+<div class="nav-dots">
+  <div class="dot active" onclick="scrollToSlide(0)"></div>
+  <div class="dot" onclick="scrollToSlide(1)"></div>
+  <div class="dot" onclick="scrollToSlide(2)"></div>
+  <div class="dot" onclick="scrollToSlide(3)"></div>
+  <div class="dot" onclick="scrollToSlide(4)"></div>
+  <div class="dot" onclick="scrollToSlide(5)"></div>
+  <div class="dot" onclick="scrollToSlide(6)"></div>
+</div>
+
+<!-- Scroll hint -->
+<div class="scroll-hint" id="scrollHint">
+  <div class="scroll-arrow"></div>
+  <span>Scroll</span>
+</div>
+
+<!-- ===== SLIDE 1: HERO ===== -->
+<section class="slide visible" id="slide-0">
+  <div class="hero-content">
+    <div class="badge">Full Stack Blockchain Engineer</div>
+    <h1 class="hero-name">Naved Ahmad</h1>
+    <p class="hero-title">Web3 · DeFi · Smart Contracts · Node.js</p>
+    <p class="hero-desc">4+ years engineering decentralized systems — from non-custodial wallets and DeFi protocols to NFT marketplaces and custom ERC tokens.</p>
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num">4+</span>
+        <span class="stat-label">Years Exp.</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">Projects</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5★</span>
+        <span class="stat-label">Client Rating</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">Chains</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 2: SKILLS ===== -->
+<section class="slide" id="slide-1">
+  <div class="skills-wrap">
+    <h2 class="section-title">Technical <span>Arsenal</span></h2>
+    <div class="title-line"></div>
+    <p class="section-sub" style="margin-top:12px">Battle-tested across Web2 &amp; Web3 stacks</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon">⛓️</div>
+        <div class="skill-name">Smart Contracts</div>
+        <div class="skill-tags">
+          <span class="tag">Solidity</span><span class="tag">Hardhat</span><span class="tag">Truffle</span>
+          <span class="tag">OpenZeppelin</span><span class="tag">Gas Optimization</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🪙</div>
+        <div class="skill-name">Token Standards</div>
+        <div class="skill-tags">
+          <span class="tag">ERC-20</span><span class="tag">ERC-721</span><span class="tag">ERC-1155</span>
+          <span class="tag">BEP-20</span><span class="tag">Tokenomics</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔄</div>
+        <div class="skill-name">DeFi &amp; DEX</div>
+        <div class="skill-tags">
+          <span class="tag">Uniswap</span><span class="tag">1inch</span><span class="tag">PancakeSwap</span>
+          <span class="tag">AMMs</span><span class="tag">Liquidity Pools</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🖼️</div>
+        <div class="skill-name">NFT Ecosystem</div>
+        <div class="skill-tags">
+          <span class="tag">Minting</span><span class="tag">OpenSea</span><span class="tag">IPFS</span>
+          <span class="tag">Thirdweb</span><span class="tag">NFT Staking</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">⚙️</div>
+        <div class="skill-name">Backend / Node.js</div>
+        <div class="skill-tags">
+          <span class="tag">Express.js</span><span class="tag">GraphQL</span><span class="tag">WebSockets</span>
+          <span class="tag">MongoDB</span><span class="tag">PostgreSQL</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon">🔐</div>
+        <div class="skill-name">Wallets &amp; Security</div>
+        <div class="skill-tags">
+          <span class="tag">Fireblocks</span><span class="tag">Non-custodial</span><span class="tag">JWT</span>
+          <span class="tag">RBAC</span><span class="tag">Reentrancy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 3: PROJECTS ===== -->
+<section class="slide" id="slide-2">
+  <div class="projects-wrap">
+    <h2 class="section-title">Featured <span>Projects</span></h2>
+    <div class="title-line"></div>
+    <p class="section-sub" style="margin-top:12px">Live builds across NFT, DeFi, and Admin platforms</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <img src="nft.png" alt="MintSea NFT Marketplace" class="project-img" loading="lazy">
+        <div class="project-body">
+          <div class="project-type">NFT Marketplace</div>
+          <div class="project-name">MintSea</div>
+          <div class="project-desc">Multi-chain NFT marketplace supporting Ethereum, BSC, and Polygon with wallet connect, minting, buying, and staking.</div>
+          <div class="project-tech">
+            <span class="tech-chip">Solidity</span><span class="tech-chip">ERC-721</span><span class="tech-chip">IPFS</span><span class="tech-chip">Web3.js</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="flash-usdt.webp" alt="Flash Admin Dashboard" class="project-img" loading="lazy">
+        <div class="project-body">
+          <div class="project-type">Admin Panel</div>
+          <div class="project-name">Flash Admin</div>
+          <div class="project-desc">Crypto admin platform with asset distribution overview, recent activity tracking, and user management.</div>
+          <div class="project-tech">
+            <span class="tech-chip">Node.js</span><span class="tech-chip">USDT</span><span class="tech-chip">BTC</span><span class="tech-chip">ETH</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="flash_token.png" alt="Flash Token Operations" class="project-img" loading="lazy">
+        <div class="project-body">
+          <div class="project-type">Treasury Control</div>
+          <div class="project-name">Token Operations</div>
+          <div class="project-desc">Mint and burn operations panel with admin signature enforcement, asset selector, and real-time supply tracking.</div>
+          <div class="project-tech">
+            <span class="tech-chip">ERC-20</span><span class="tech-chip">Mint/Burn</span><span class="tech-chip">Multi-sig</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="auction.png" alt="NFT Auction" class="project-img" loading="lazy">
+        <div class="project-body">
+          <div class="project-type">NFT Platform</div>
+          <div class="project-name">NFT Categories</div>
+          <div class="project-desc">Categorized NFT marketplace with Art, Music, Domain Names, and collectibles — connected to live smart contracts.</div>
+          <div class="project-tech">
+            <span class="tech-chip">React</span><span class="tech-chip">Solidity</span><span class="tech-chip">MetaMask</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="bid.png" alt="Bid System" class="project-img" loading="lazy">
+        <div class="project-body">
+          <div class="project-type">Auction Smart Contract</div>
+          <div class="project-name">Live Bidding</div>
+          <div class="project-desc">On-chain bidding with secure escrow, timer-based ending, and automatic fund distribution to winners.</div>
+          <div class="project-tech">
+            <span class="tech-chip">Solidity</span><span class="tech-chip">Ethers.js</span><span class="tech-chip">Escrow</span>
+          </div>
+        </div>
+      </div>
+      <div class="project-card">
+        <img src="marketplace.png" alt="Marketplace" class="project-img" loading="lazy">
+        <div class="project-body">
+          <div class="project-type">NFT Marketplace</div>
+          <div class="project-name">MintSea Explore</div>
+          <div class="project-desc">Marketplace choice platform — secure buying, selling, and storing of cryptocurrency and NFTs with industry-leading security.</div>
+          <div class="project-tech">
+            <span class="tech-chip">React</span><span class="tech-chip">Polygon</span><span class="tech-chip">OpenSea API</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 4: EXPERIENCE ===== -->
+<section class="slide" id="slide-3">
+  <div class="exp-wrap">
+    <h2 class="section-title">Work <span>Experience</span></h2>
+    <div class="title-line"></div>
+    <p class="section-sub" style="margin-top:12px">4+ years of production blockchain engineering</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Sep 2025 – Present</div>
+        <div class="timeline-role">Senior Blockchain Developer</div>
+        <div class="timeline-company">Astra Innovations Limited · Lahore, Pakistan</div>
+        <ul class="timeline-points">
+          <li>Built 1inch-style swap with on-chain price aggregation, gas estimation &amp; slippage control</li>
+          <li>Integrated Fireblocks for vault management and institutional-grade transaction signing</li>
+          <li>Developed full non-custodial wallet backend with seed phrase encryption/decryption</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Mar 2023 – Jul 2025</div>
+        <div class="timeline-role">Blockchain / Backend Developer</div>
+        <div class="timeline-company">Silicon Nexus · Lahore, Pakistan</div>
+        <ul class="timeline-points">
+          <li>Built NFT Restaurant with Stripe + ERC-721 integration, fixing top 3 payment failure causes</li>
+          <li>Developed KYC/AML system with RBAC, Cloudinary, and compliance dashboard</li>
+          <li>Engineered real-time ride-sharing backend with WebSockets and GPS tracking</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Mar 2021 – Mar 2023</div>
+        <div class="timeline-role">Solidity Developer</div>
+        <div class="timeline-company">Better Logics · Lahore, Pakistan</div>
+        <ul class="timeline-points">
+          <li>Engineered MintSea — multi-chain NFT marketplace on ETH, BSC, and Polygon</li>
+          <li>Developed custom ERC-20, ERC-721, ERC-1155, BEP-20 tokens with DeFi mechanics</li>
+          <li>Built Jumo Box provably fair lottery with random number reward distribution</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 5: EDUCATION ===== -->
+<section class="slide" id="slide-4">
+  <div class="exp-wrap">
+    <h2 class="section-title">Education &amp; <span>Certifications</span></h2>
+    <div class="title-line"></div>
+    <p class="section-sub" style="margin-top:12px">Academic background and selected blockchain credentials.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2018 – 2020</div>
+        <div class="timeline-role">MSc Computer Science</div>
+        <div class="timeline-company">University of Agriculture Faisalabad</div>
+        <ul class="timeline-points">
+          <li>Specialized in software architecture, distributed systems, and cryptography.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2024</div>
+        <div class="timeline-role">Blockchain Basics</div>
+        <div class="timeline-company">Great Learning &amp; Coursera</div>
+        <ul class="timeline-points">
+          <li>Foundational credential covering smart contracts, token standards, and DeFi mechanics.</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2024</div>
+        <div class="timeline-role">Decentralized Applications</div>
+        <div class="timeline-company">University at Buffalo (Coursera)</div>
+        <ul class="timeline-points">
+          <li>Focused on dApp architecture, Web3 integration, and secure blockchain workflows.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 6: CLIENT REVIEW ===== -->
+<section class="slide" id="slide-4">
+  <div class="review-wrap">
+    <h2 class="section-title">Client <span>Reviews</span></h2>
+    <div class="title-line"></div>
+    <br><br>
+    <div class="review-stars">★★★★★</div>
+    <p class="review-quote">
+      Naved Ahmad is an exceptional professional. His dedication and proactive approach consistently lead to good results. Naved's strong communication skills and collaborative spirit make him a valuable worker. Highly recommended for any challenging project.
+    </p>
+    <div class="review-author">— jagmarques · Verified Fiverr Client</div>
+    <div class="review-badges">
+      <span class="review-badge">🟢 Deep Understanding</span>
+      <span class="review-badge">🟢 Code Expertise</span>
+      <span class="review-badge">🟢 Bug Free</span>
+      <span class="review-badge">🟢 Exceeded Expectations</span>
+      <span class="review-badge">🟢 Proactive Communication</span>
+      <span class="review-badge">🟢 Went Above & Beyond</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SLIDE 6: CTA ===== -->
+<section class="slide" id="slide-5">
+  <div class="cta-content">
+    <h2 class="cta-title">Let's Build <span>Web3</span><br>Together</h2>
+    <p class="cta-sub">
+      Whether you need a DeFi protocol, NFT marketplace, custom smart contract, or full-stack Web3 backend — I deliver secure, scalable, production-ready code.
+    </p>
+    <div class="contact-info">
+      <p><a href="mailto:mn.navedijaz480@gmail.com" class="contact-link">📧 mn.navedijaz480@gmail.com</a></p>
+      <p><a href="tel:+923004383736" class="contact-link">📱 +92 300 4383736</a></p>
+    </div>
+    <div class="cta-btns">
+      <a href="https://github.com/Navedijaz480" class="btn-primary" target="_blank" rel="noopener noreferrer">View GitHub</a>
+      <a href="https://www.linkedin.com/in/naveed-ijaz-21678117b/" class="btn-secondary" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+    </div>
+    <p class="cta-note">AVAILABLE FOR FREELANCE · BLOCKCHAIN · WEB3 · NODE.JS</p>
+  </div>
+</section>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.dot');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const idx = [...slides].indexOf(entry.target);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+        document.getElementById('scrollHint').style.opacity = idx === 0 ? '0.6' : '0';
+      }
+    });
+  }, { threshold: 0.3 });
+
+  slides.forEach(s => observer.observe(s));
+
+  function scrollToSlide(i) {
+    slides[i].scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
