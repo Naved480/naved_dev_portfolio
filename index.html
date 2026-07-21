@@ -374,6 +374,63 @@
 
   @keyframes fadeSlide { from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:none} }
 
+  /* === MOBILE RESPONSIVE === */
+  @media (max-width: 768px) {
+    .slide {
+      padding: 40px 20px;
+    }
+    .hero-desc {
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+    .stats-row {
+      gap: 16px;
+    }
+    .stat {
+      padding: 16px 22px;
+    }
+    .section-sub {
+      margin: 10px auto 40px;
+      max-width: 100%;
+    }
+    .projects-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .project-card {
+      border-radius: 18px;
+    }
+    .project-img {
+      height: 140px;
+    }
+    .project-body {
+      padding: 18px;
+    }
+    .project-type {
+      letter-spacing: 1.5px;
+    }
+    .project-desc {
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .project-tech {
+      gap: 8px;
+    }
+    .cta-btns {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
+      padding: 14px 20px;
+    }
+    .nav-dots,
+    .scroll-hint {
+      display: none;
+    }
+  }
+
   /* === slide dividers === */
   .slide + .slide { border-top: 1px solid rgba(37,99,235,0.1); }
 </style>
